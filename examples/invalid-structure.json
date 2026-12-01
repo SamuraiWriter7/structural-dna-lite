@@ -1,0 +1,54 @@
+{
+  "schema": "structural-dna/0.1",
+  "structure_id": "invalid-structure",
+  "version": "0.1.0",
+  "title": "Invalid Structural DNA Example",
+  "purpose": "Demonstrate intentional semantic violations of the Structural DNA Lite v0.1 specification.",
+  "components": [
+    {
+      "id": "human",
+      "role": "intent_definition"
+    },
+    {
+      "id": "reasoner",
+      "role": "reasoning_execution"
+    },
+    {
+      "id": "reasoner",
+      "role": "result_evaluation"
+    }
+  ],
+  "connections": [
+    {
+      "source": "human",
+      "target": "reasoner",
+      "type": "directs"
+    },
+    {
+      "source": "human",
+      "target": "reasoner",
+      "type": "directs"
+    },
+    {
+      "source": "reasoner",
+      "target": "reasoner",
+      "type": "feedback"
+    },
+    {
+      "source": "reasoner",
+      "target": "unknown-agent",
+      "type": "provides"
+    }
+  ],
+  "boundaries": [
+    {
+      "component": "unknown-controller",
+      "constraint": "Must remain within human-defined limits."
+    }
+  ],
+  "principles": [
+    "Human-defined intent",
+    "Explicit boundary management",
+    "Controlled termination"
+  ]
+}
