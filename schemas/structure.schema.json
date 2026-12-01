@@ -1,0 +1,206 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/SamuraiWriter7/structural-dna-lite/blob/main/schemas/structure.schema.json",
+  "title": "Structural DNA Lite v0.1 Schema",
+  "description": "A minimal schema for describing reusable intellectual structures through purposes, components, connections, boundaries, and design principles.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "structure_id",
+    "version",
+    "title",
+    "purpose",
+    "components",
+    "connections",
+    "boundaries",
+    "principles"
+  ],
+  "properties": {
+    "schema": {
+      "type": "string",
+      "const": "structural-dna/0.1",
+      "description": "Identifies the supported SDNA metadata format."
+    },
+    "structure_id": {
+      "$ref": "#/$defs/identifier",
+      "description": "Logical identifier of the intellectual structure."
+    },
+    "version": {
+      "$ref": "#/$defs/version",
+      "description": "Version of the described structure, independent of the metadata format version."
+    },
+    "title": {
+      "$ref": "#/$defs/nonEmptyString",
+      "description": "Human-readable name of the structure."
+    },
+    "purpose": {
+      "$ref": "#/$defs/nonEmptyString",
+      "description": "Intended objective or reason for the existence of the structure."
+    },
+    "components": {
+      "type": "array",
+      "description": "Identifiable components constituting the structure.",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/component"
+      }
+    },
+    "connections": {
+      "type": "array",
+      "description": "Directed and labeled relationships between components. Multi-component cycles are permitted.",
+      "items": {
+        "$ref": "#/$defs/connection"
+      }
+    },
+    "boundaries": {
+      "type": "array",
+      "description": "Declared constraints associated with structural components.",
+      "items": {
+        "$ref": "#/$defs/boundary"
+      }
+    },
+    "principles": {
+      "type": "array",
+      "description": "Declared design principles intended to be preserved.",
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/nonEmptyString"
+      }
+    }
+  },
+  "$defs": {
+    "identifier": {
+      "type": "string",
+      "description": "A lowercase ASCII identifier containing letters, digits, and hyphens. It must begin and end with a letter or digit.",
+      "minLength": 1,
+      "pattern": "^[a-z0-9](?:[a-z0-9-]*[a-z0-9])?$(?![\\s\\S])",
+      "examples": [
+        "question-centric-ai",
+        "adaptive-reasoning",
+        "component-a",
+        "structure-001"
+      ]
+    },
+    "version": {
+      "type": "string",
+      "description": "A restricted three-component numeric version without leading zeroes, prefixes, prerelease labels, or build metadata.",
+      "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$(?![\\s\\S])",
+      "examples": [
+        "0.1.0",
+        "1.0.0",
+        "2.3.4"
+      ]
+    },
+    "nonEmptyString": {
+      "type": "string",
+      "description": "A descriptive string containing at least one non-whitespace character.",
+      "minLength": 1,
+      "pattern": "\\S"
+    },
+    "component": {
+      "type": "object",
+      "description": "An identifiable structural component with a local identifier and a descriptive role.",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "role"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/identifier",
+          "description": "Component identifier local to the current structural document."
+        },
+        "role": {
+          "$ref": "#/$defs/nonEmptyString",
+          "description": "Descriptive role of the component. No mandatory controlled vocabulary is defined."
+        }
+      },
+      "examples": [
+        {
+          "id": "human",
+          "role": "intent_definition"
+        },
+        {
+          "id": "controller",
+          "role": "boundary_management"
+        },
+        {
+          "id": "reasoner",
+          "role": "reasoning_execution"
+        }
+      ]
+    },
+    "connection": {
+      "type": "object",
+      "description": "A directed and labeled relationship between two structural components.",
+      "additionalProperties": false,
+      "required": [
+        "source",
+        "target",
+        "type"
+      ],
+      "properties": {
+        "source": {
+          "$ref": "#/$defs/identifier",
+          "description": "Identifier of the source component."
+        },
+        "target": {
+          "$ref": "#/$defs/identifier",
+          "description": "Identifier of the target component."
+        },
+        "type": {
+          "$ref": "#/$defs/nonEmptyString",
+          "description": "Descriptive relationship type. The connection vocabulary remains open."
+        }
+      },
+      "examples": [
+        {
+          "source": "human",
+          "target": "controller",
+          "type": "directs"
+        },
+        {
+          "source": "controller",
+          "target": "reasoner",
+          "type": "constrains"
+        },
+        {
+          "source": "reasoner",
+          "target": "evaluator",
+          "type": "provides"
+        }
+      ]
+    },
+    "boundary": {
+      "type": "object",
+      "description": "A declared constraint associated with a structural component. It does not establish runtime enforcement.",
+      "additionalProperties": false,
+      "required": [
+        "component",
+        "constraint"
+      ],
+      "properties": {
+        "component": {
+          "$ref": "#/$defs/identifier",
+          "description": "Identifier of the component subject to the boundary."
+        },
+        "constraint": {
+          "$ref": "#/$defs/nonEmptyString",
+          "description": "Human-readable description of a structural constraint."
+        }
+      },
+      "examples": [
+        {
+          "component": "reasoner",
+          "constraint": "Must remain within human-defined limits."
+        },
+        {
+          "component": "reasoner",
+          "constraint": "Must not expand its own authority."
+        }
+      ]
+    }
+  },
+  "$comment": "This schema validates structural metadata representation. Semantic validation must independently enforce unique component identifiers, existing connection endpoints, direct self-connection rejection, unique connection triples, existing boundary targets, and normative string requirements. Schema conformance does not establish operational safety, behavioral compliance, authorship, or intellectual value."
+}
