@@ -1,0 +1,59 @@
+{
+  "schema": "structural-dna/0.1",
+  "structure_id": "question-centric-ai",
+  "version": "0.1.0",
+  "title": "Question-Centric AI",
+  "purpose": "Support human-defined questions within explicit reasoning boundaries.",
+  "components": [
+    {
+      "id": "human",
+      "role": "intent_definition"
+    },
+    {
+      "id": "controller",
+      "role": "boundary_management"
+    },
+    {
+      "id": "reasoner",
+      "role": "reasoning_execution"
+    },
+    {
+      "id": "evaluator",
+      "role": "result_evaluation"
+    }
+  ],
+  "connections": [
+    {
+      "source": "human",
+      "target": "controller",
+      "type": "directs"
+    },
+    {
+      "source": "controller",
+      "target": "reasoner",
+      "type": "constrains"
+    },
+    {
+      "source": "reasoner",
+      "target": "evaluator",
+      "type": "provides"
+    },
+    {
+      "source": "evaluator",
+      "target": "human",
+      "type": "reports"
+    }
+  ],
+  "boundaries": [
+    {
+      "component": "reasoner",
+      "constraint": "Must remain within human-defined limits."
+    }
+  ],
+  "principles": [
+    "Human-defined intent",
+    "Minimum sufficient reasoning",
+    "Explicit boundary management",
+    "Controlled termination"
+  ]
+}
